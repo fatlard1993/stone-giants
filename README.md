@@ -79,7 +79,7 @@ Each walks its own way, a long stride or a short scuttle, breathes slowly at res
 
 ## Pandorical
 
-Pandorical 15.26 or later is required on the server, and on a player's client to see a giant as a giant; the mod will not load without it on the server.
+Pandorical is required on the server (the version this mod needs is in its `fabric.mod.json`), and on a player's client to see a giant as a giant; the mod will not load without it on the server.
 
 **Asleep, a giant is real blocks**, so everybody sees the disguise, Pandorical or not. **Awake, without Pandorical client-side**, a player sees it as an iron golem at the giant's size, and it still hits like a giant; thrown rock and ice show as what they are to everybody.
 
