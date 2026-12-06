@@ -3,6 +3,9 @@
 		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
 	],
 	"versions": {
+		"1.0.5": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.0.4": [
 			"A mod menu icon: a peak giant filling the frame front-on, arms hanging to its fists, eyes lit and emerald ore in its chest, rubble round its shins."
 		],
