@@ -3,6 +3,9 @@
 		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
 	],
 	"versions": {
+		"1.0.6": [
+			"The demo's guide is Stone Giant as an iron golem, where npcd is installed."
+		],
 		"1.0.5": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
