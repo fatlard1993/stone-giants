@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Stone Giant", "disguise": "minecraft:iron_golem" },
     "name": "Stone Giants",
     "icon": "stone-giants-justfatlard:mossy_giant_spawn_egg",
     "about": [
