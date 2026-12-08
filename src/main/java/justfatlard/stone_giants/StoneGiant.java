@@ -236,7 +236,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 		this.asleep = true;
 		this.idle = 0;
 		this.lieStill();
-		level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.STONE_PLACE, SoundSource.HOSTILE, 1.5F, 0.5F);
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.STONE.placeSound().orElseThrow().value(), SoundSource.HOSTILE, 1.5F, 0.5F);
 		return true;
 	}
 
@@ -459,7 +459,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 				target.setDeltaMovement(target.getDeltaMovement().add(0.0, 0.45, 0.0));
 			}
 			target.needsSync = true;
-			this.playSound(SoundEvents.DEEPSLATE_BREAK, 1.2F, 0.5F);
+			this.playSound(SoundEvents.DEEPSLATE.breakSound().orElseThrow().value(), 1.2F, 0.5F);
 		}
 		return hit;
 	}
@@ -524,12 +524,12 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 
 	@Override
 	protected SoundEvent getHurtSound(final DamageSource source) {
-		return SoundEvents.STONE_HIT;
+		return SoundEvents.STONE.hitSound().orElseThrow().value();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.STONE_BREAK;
+		return SoundEvents.STONE.breakSound().orElseThrow().value();
 	}
 
 	@Override
@@ -539,7 +539,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 
 	@Override
 	protected void playStepSound(final BlockPos pos, final BlockState state) {
-		this.playSound(SoundEvents.STONE_STEP, 1.4F, 0.5F);
+		this.playSound(SoundEvents.STONE.stepSound().orElseThrow().value(), 1.4F, 0.5F);
 	}
 
 	@Override

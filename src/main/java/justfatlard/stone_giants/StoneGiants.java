@@ -56,7 +56,7 @@ public final class StoneGiants {
 			TYPES.put(variety, type);
 			EGGS.put(variety, new SpawnEggItem(new Item.Properties()
 				.setId(ResourceKey.create(Registries.ITEM, eggId(variety)))
-				.spawnEgg(type)));
+				.spawns(type)));
 		}
 	}
 
