@@ -24,6 +24,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -99,8 +100,13 @@ public final class StoneGiants {
 			PandoricalApi.content().registerItem(eggId(variety).toString(), new ItemRegistration());
 		}
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
-			.register(output -> EGGS.values().forEach(output::accept));
+		// Each at its own name among vanilla's overworld monsters, which the tab keeps alphabetical
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
+			output.insertAfter(Items.BREEZE_SPAWN_EGG, egg(Variety.CRAGGY));
+			output.insertAfter(Items.ELDER_GUARDIAN_SPAWN_EGG, egg(Variety.FROST));
+			output.insertAfter(Items.GUARDIAN_SPAWN_EGG, egg(Variety.MOSSY), egg(Variety.PEAK));
+			output.insertAfter(Items.PHANTOM_SPAWN_EGG, egg(Variety.SHORE));
+		});
 
 		// The first swing at one of its stones wakes it, before the stone can break. Breaking a block
 		// with no swing first, as some mods do, wakes it too.
