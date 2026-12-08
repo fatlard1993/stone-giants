@@ -3,6 +3,9 @@
 		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
 	],
 	"versions": {
+		"1.0.7": [
+			"The giants' spawn eggs each sit at their own name among the overworld monsters in the Spawn Eggs tab, not at the end of it."
+		],
 		"1.0.6": [
 			"The demo's guide is Stone Giant as an iron golem, where npcd is installed."
 		],
