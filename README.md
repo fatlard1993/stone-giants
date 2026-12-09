@@ -18,7 +18,7 @@ Each kind of country has its own giant: made of its own rock, built its own way,
 | **Crag Giant** | windswept hills, windswept gravelly hills | 7½ blocks | lanky and broken, shards standing up off its shoulders and back, a jutting brow | **throws rock**: from six to twenty-four blocks off it tears off a chunk and lobs it at you; nearer, it punches |
 | **Peak Giant** | stony peaks | 8½ blocks | a summit on legs: an enormous chest, crags on its shoulders, a peak behind its head, calcite for a brow | **stamps**: get within five blocks and it lifts a knee and brings it down, and everything near is hurt and thrown up and away |
 | **Shore Giant** | stony shores | 3½ blocks | squat and shelled like a turtle, barnacles on its back, claws, beady eyes under a heavy brow and a turtle's sullen beak | **shoves**: quick, with lighter blows that send you a long way back, often into the sea |
-| **Frost Giant** | frozen peaks, jagged peaks, snowy slopes, groves | 8½ blocks | bulked against the cold, snow on its head and shoulders, an ice crest down its back, a beard of icicles | **throws ice**: lobs chunks of packed ice that freeze and slow what they hit; nearer, it punches |
+| **Frost Giant** | frozen peaks, jagged peaks, snowy slopes, groves | 8½ blocks | bulked against the cold, snow on its head and shoulders, an ice crest down its back, a beard of icicles | **throws ice**: lobs chunks of packed ice that freeze and slow what they hit, with the game's own Freezing (leather keeps the frost off); nearer, it punches |
 
 Rock does not smother them: one woken in a hillside gets up out of it unhurt.
 
