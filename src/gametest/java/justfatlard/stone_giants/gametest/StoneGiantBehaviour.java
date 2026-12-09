@@ -26,10 +26,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -249,17 +252,20 @@ public final class StoneGiantBehaviour implements FabricClientGameTest {
 			// Each fights its own way. A thrower throws from a distance, rock or ice that freezes; a
 			// stamper shakes the ground under what is near; a shore giant's nip sends you a long way;
 			// a mossy giant's fist sends you up. The targets are villagers held still where they stand.
-			UUID[] targets = new UUID[3];
+			// Ice freezes as the game's own Freezing does, so a second frost giant's target, in leather
+			// boots, is given the effect but none of the frost.
+			UUID[] targets = new UUID[4];
 			session.onServer(server -> {
 				ServerLevel level = (ServerLevel) session.player().level();
 				int lane = 0;
-				for (Variety variety : List.of(Variety.CRAGGY, Variety.FROST, Variety.PEAK)) {
+				for (Variety variety : List.of(Variety.CRAGGY, Variety.FROST, Variety.PEAK, Variety.FROST)) {
 					BlockPos at = feet(floor[0], 4, 26 + lane * 4);
 					StoneGiant giant = StoneGiants.type(variety).spawn(level, at, EntitySpawnReason.COMMAND);
 					double gap = variety.attack().thrown() != null ? 12 : 3;
 					Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
 					villager.snapTo(at.getX() + 0.5 + gap, at.getY(), at.getZ() + 0.5, 90F, 0F);
 					villager.setNoAi(true);
+					if (lane == 3) villager.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.LEATHER_BOOTS));
 					level.addFreshEntity(villager);
 					giant.setTarget(villager);
 					targets[lane++] = villager.getUUID();
@@ -271,8 +277,14 @@ public final class StoneGiantBehaviour implements FabricClientGameTest {
 				Villager struck = (Villager) level.getEntity(targets[0]);
 				check(struck == null || struck.getHealth() < struck.getMaxHealth(), "a crag giant hit nothing from twelve blocks off");
 				Villager frozen = (Villager) level.getEntity(targets[1]);
-				check(frozen == null || frozen.hasEffect(MobEffects.SLOWNESS) && frozen.getTicksFrozen() > 0,
-					"a frost giant's ice did not freeze what it hit");
+				check(frozen == null || frozen.hasEffect(MobEffects.FREEZING) && frozen.getTicksFrozen() > 0,
+					"a frost giant's ice did not freeze what it hit: freezing=" + (frozen == null ? null : frozen.hasEffect(MobEffects.FREEZING))
+						+ " frost=" + (frozen == null ? null : frozen.getTicksFrozen()));
+				Villager booted = (Villager) level.getEntity(targets[3]);
+				check(booted == null || booted.hasEffect(MobEffects.FREEZING) && booted.getTicksFrozen() == 0
+					&& !booted.hasEffect(MobEffects.SLOWNESS),
+					"leather boots did not keep a frost giant's ice from freezing: freezing=" + (booted == null ? null : booted.hasEffect(MobEffects.FREEZING))
+						+ " frost=" + (booted == null ? null : booted.getTicksFrozen()) + " slowness=" + (booted == null ? null : booted.hasEffect(MobEffects.SLOWNESS)));
 				Villager stamped = (Villager) level.getEntity(targets[2]);
 				check(stamped == null || stamped.getHealth() < stamped.getMaxHealth(), "a peak giant stamped and hurt nothing beside it");
 				level.getEntitiesOfClass(StoneGiant.class, new AABB(feet(floor[0], 4, 26)).inflate(16), each -> !each.isAsleep()
