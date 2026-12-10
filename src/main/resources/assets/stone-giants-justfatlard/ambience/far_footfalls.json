@@ -1,11 +1,11 @@
 {
   "family": "strange",
   "kind": "beat",
-  "sound": "minecraft:entity.ravager.step",
+  "sound": "minecraft:block.deepslate.fall",
   "volume": 0.9,
   "pitch": [
-    0.45,
-    0.55
+    0.4,
+    0.5
   ],
   "amount": "value(\"stone-giants-justfatlard:walking\") > 0.15 ? 40 : 0",
   "subtitle": "Heavy footfalls, far off",
