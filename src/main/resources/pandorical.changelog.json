@@ -3,6 +3,11 @@
 		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
 	],
 	"versions": {
+		"1.0.10": [
+			"A stone giant on the move is heard as heavy footfalls far off, louder as it nears, by a Pandorical player with richer ambience on.",
+			"A far giant's footfalls thud in deepslate, not in a ravager's tread.",
+			"Stone giants grind as they rise and scrape as they turn or set off, in a voice of slowed rock of their own in place of a ravager's roar."
+		],
 		"1.0.9": [
 			"A frost giant's thrown ice gives the game's own Freezing in place of slowness, so leather keeps the frost off and what cannot freeze is spared."
 		],
