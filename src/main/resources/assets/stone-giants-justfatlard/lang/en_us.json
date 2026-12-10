@@ -10,5 +10,7 @@
 	"entity.stone-giants-justfatlard.frost_giant": "Frost Giant",
 	"item.stone-giants-justfatlard.frost_giant_spawn_egg": "Frost Giant Spawn Egg",
 	"subtitles.stone-giants-justfatlard.rise": "Stone grinds as a giant rises",
-	"subtitles.stone-giants-justfatlard.scrape": "Stone giant scrapes"
+	"subtitles.stone-giants-justfatlard.scrape": "Stone giant scrapes",
+	"subtitles.stone-giants-justfatlard.windup": "Stone giant grinds, winding up",
+	"subtitles.stone-giants-justfatlard.stomp": "Stone giant stomps"
 }
