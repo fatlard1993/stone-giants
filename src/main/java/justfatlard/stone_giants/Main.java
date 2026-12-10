@@ -18,6 +18,7 @@ public class Main implements ModInitializer {
 	public void onInitialize() {
 		StoneGiants.register();
 		SleepingGiants.register();
+		FarFootfalls.register();
 		// The skin, the body, how it moves, the egg's picture and the names.
 		PandoricalApi.content().registerModAssets(MOD_ID);
 
