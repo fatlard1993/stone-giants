@@ -1,0 +1,33 @@
+{
+  "sound": "minecraft:block.deepslate.hit",
+  "volume": 1.0,
+  "pitch": [
+    0.45,
+    0.52
+  ],
+  "release": 0.3,
+  "treble": 0.35,
+  "layers": [
+    {
+      "sound": "minecraft:block.deepslate.hit"
+    },
+    {
+      "sound": "minecraft:block.stone.hit",
+      "volume": 0.8,
+      "pitch": 0.85,
+      "delay": 1
+    },
+    {
+      "sound": "minecraft:item.elytra.flying",
+      "volume": 0.9,
+      "pitch": 1.45,
+      "delay": 2,
+      "start": 1.0,
+      "length": 0.4,
+      "attack": 0.05,
+      "release": 0.25,
+      "treble": 0.5
+    }
+  ],
+  "subtitle": "subtitles.stone-giants-justfatlard.throw"
+}

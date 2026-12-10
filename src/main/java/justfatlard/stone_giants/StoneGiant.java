@@ -120,6 +120,8 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 	/** A stamper's grind, rising over its wind-up, and the slab-crack of the stamp. */
 	private static final Holder<SoundEvent> WINDUP = composed("windup");
 	private static final Holder<SoundEvent> STOMP = composed("stomp");
+	/** A thrower's heave: rock leaving its hands, and the air it pushes. */
+	private static final Holder<SoundEvent> THROW = composed("throw");
 	/** It scrapes no more often than this, in ticks, however much it turns. */
 	private static final int SCRAPE_EVERY = 50;
 	/** Degrees of turning, fading by {@link #TURN_FADE} a tick, that it takes to be heard turning. */
@@ -475,7 +477,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 		// Lobbed: aimed above the target by enough to make up the fall over the distance.
 		rock.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.15, dz, THROW_SPEED, 3.0F);
 		level.addFreshEntity(rock);
-		this.playSound(SoundEvents.WITCH_THROW, 1.5F, 0.4F);
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), THROW, SoundSource.HOSTILE, 1.5F, 1.0F);
 	}
 
 	/** The ground shakes: everything near but other giants is hurt and thrown up and away. */
