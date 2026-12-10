@@ -18,10 +18,10 @@ public final class SmokeTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "stone-giants-justfatlard", session -> {
-			// The rise rumble, the turning scrape, the stamp's wind-up and the stamp are composed on the client from slowed rock
+			// The rise rumble, the turning scrape, the stamp's wind-up, the stamp and the throw are composed on the client from slowed rock
 			// sounds: each has to load, keep its pattern, and name only sounds the game has.
 			// Pandorical's client classes are not on this test's compile path, so it is asked by name.
-			for (var voice : Map.of("rise", 4, "scrape", 4, "windup", 5, "stomp", 2).entrySet()) {
+			for (var voice : Map.of("rise", 4, "scrape", 4, "windup", 5, "stomp", 2, "throw", 1).entrySet()) {
 				String name = voice.getKey();
 				var id = Identifier.fromNamespaceAndPath("stone-giants-justfatlard", name);
 				Object composed = context.computeOnClient(client -> call(strands(), null, "composed", id));
