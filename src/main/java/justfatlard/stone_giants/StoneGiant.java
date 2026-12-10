@@ -6,15 +6,18 @@ import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.stone_giants.Outcrop.Stone;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -107,6 +110,26 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 	/** How far a shore giant's nip sends you, against an ordinary blow. */
 	private static final double SHOVE = 1.6;
 
+	/**
+	 * Its own voice, composed in {@code assets/stone-giants-justfatlard/composed/} from slowed rock
+	 * and grit: a grinding rumble as it rises, and a slab's scrape as it turns or sets off. A
+	 * Pandorical client plays them; any other hears nothing for them.
+	 */
+	private static final Holder<SoundEvent> RISE = composed("rise");
+	private static final Holder<SoundEvent> SCRAPE = composed("scrape");
+	/** It scrapes no more often than this, in ticks, however much it turns. */
+	private static final int SCRAPE_EVERY = 50;
+	/** Degrees of turning, fading by {@link #TURN_FADE} a tick, that it takes to be heard turning. */
+	private static final float TURN_HEARD = 45.0F;
+	private static final float TURN_FADE = 0.85F;
+	/** Standing this many ticks, and then walking, is setting off. */
+	private static final int STILL_BEFORE_SETTING_OFF = 20;
+	private static final double MOVING_SQR = 1.0E-3;
+
+	private static Holder<SoundEvent> composed(final String name) {
+		return Holder.direct(SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Main.MOD_ID, name)));
+	}
+
 	private final List<Stone> body = new ArrayList<>();
 	private boolean asleep;
 	/**
@@ -122,6 +145,13 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 	private int cooldown;
 	/** Counting down to the throw or stamp it has started, and the animation that goes with it. */
 	private int windup;
+	/** Until it may scrape again. */
+	private int scrapeCooldown;
+	/** How much it has turned lately, in degrees, fading. */
+	private float turning;
+	private float lastBodyYaw = Float.NaN;
+	/** How long it has stood without walking. */
+	private int still;
 
 	public StoneGiant(final EntityType<? extends StoneGiant> type, final Level level) {
 		super(type, level);
@@ -269,7 +299,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 		this.idle = 0;
 		this.windup = 0;
 		PandoricalApi.animations().play(this, this.variety().animation("rise"), false);
-		level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.0F, 0.45F);
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), RISE, SoundSource.HOSTILE, 2.0F, 1.0F);
 		if (by != null) {
 			Awards.wokeAGiant(by);
 			if (!by.isCreative() && level.getDifficulty() != Difficulty.PEACEFUL) this.setTarget(by);
@@ -367,6 +397,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 		boolean standingUp = this.rising > 0;
 		this.goalSelector.setControlFlag(Goal.Flag.MOVE, !standingUp);
 		this.goalSelector.setControlFlag(Goal.Flag.JUMP, !standingUp);
+		this.scrape(level, standingUp);
 		if (standingUp) return;
 
 		this.fight(level);
@@ -375,6 +406,26 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 		if (this.idle >= SETTLE_AFTER && level.getNearestPlayer(this, UNSEEN_RADIUS) == null && !this.settle(level)) {
 			this.idle = SETTLE_AFTER - SETTLE_RETRY;
 		}
+	}
+
+	/**
+	 * A slab's grind when it swings round or sets off from standing, at most once in
+	 * {@link #SCRAPE_EVERY} ticks. Rising has its own rumble, so turning while it stands up is kept
+	 * count of but not heard.
+	 */
+	private void scrape(final ServerLevel level, final boolean standingUp) {
+		if (this.scrapeCooldown > 0) this.scrapeCooldown--;
+		float yaw = this.yBodyRot;
+		float turned = Float.isNaN(this.lastBodyYaw) ? 0.0F : Math.abs(Mth.wrapDegrees(yaw - this.lastBodyYaw));
+		this.lastBodyYaw = yaw;
+		this.turning = this.turning * TURN_FADE + turned;
+		boolean walking = !this.getNavigation().isDone() && this.getDeltaMovement().horizontalDistanceSqr() > MOVING_SQR;
+		boolean setsOff = walking && this.still >= STILL_BEFORE_SETTING_OFF;
+		this.still = walking ? 0 : this.still + 1;
+		if (standingUp || this.scrapeCooldown > 0 || !setsOff && this.turning < TURN_HEARD) return;
+		this.scrapeCooldown = SCRAPE_EVERY;
+		this.turning = 0.0F;
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), SCRAPE, SoundSource.HOSTILE, 1.5F, 1.0F);
 	}
 
 	/**
