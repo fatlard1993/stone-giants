@@ -1,0 +1,13 @@
+{
+  "family": "strange",
+  "kind": "beat",
+  "sound": "minecraft:entity.ravager.step",
+  "volume": 0.9,
+  "pitch": [
+    0.45,
+    0.55
+  ],
+  "amount": "value(\"stone-giants-justfatlard:walking\") > 0.15 ? 40 : 0",
+  "subtitle": "Heavy footfalls, far off",
+  "loudness": "value(\"stone-giants-justfatlard:walking\")"
+}
