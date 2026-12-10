@@ -8,5 +8,7 @@
 	"entity.stone-giants-justfatlard.shore_giant": "Shore Giant",
 	"item.stone-giants-justfatlard.shore_giant_spawn_egg": "Shore Giant Spawn Egg",
 	"entity.stone-giants-justfatlard.frost_giant": "Frost Giant",
-	"item.stone-giants-justfatlard.frost_giant_spawn_egg": "Frost Giant Spawn Egg"
+	"item.stone-giants-justfatlard.frost_giant_spawn_egg": "Frost Giant Spawn Egg",
+	"subtitles.stone-giants-justfatlard.rise": "Stone grinds as a giant rises",
+	"subtitles.stone-giants-justfatlard.scrape": "Stone giant scrapes"
 }
