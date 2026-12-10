@@ -1,0 +1,51 @@
+{
+  "sound": "minecraft:block.deepslate.break",
+  "volume": 1.0,
+  "pitch": [
+    0.3,
+    0.36
+  ],
+  "release": 0.8,
+  "treble": 0.25,
+  "layers": [
+    {
+      "sound": "minecraft:block.deepslate.break"
+    },
+    {
+      "sound": "minecraft:block.basalt.break",
+      "volume": 0.9,
+      "pitch": 0.8,
+      "treble": 0.15
+    },
+    {
+      "sound": "minecraft:block.deepslate.fall",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "treble": 0.1
+    },
+    {
+      "sound": "minecraft:block.stone.break",
+      "volume": 0.7,
+      "pitch": 1.15,
+      "delay": 1
+    },
+    {
+      "sound": "minecraft:block.gravel.break",
+      "volume": 0.6,
+      "pitch": 1.6,
+      "delay": 4,
+      "treble": 0.5
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0
+    },
+    {
+      "delay": 6,
+      "pitch": 0.9,
+      "volume": 0.4
+    }
+  ],
+  "subtitle": "subtitles.stone-giants-justfatlard.stomp"
+}

@@ -117,6 +117,9 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 	 */
 	private static final Holder<SoundEvent> RISE = composed("rise");
 	private static final Holder<SoundEvent> SCRAPE = composed("scrape");
+	/** A stamper's grind, rising over its wind-up, and the slab-crack of the stamp. */
+	private static final Holder<SoundEvent> WINDUP = composed("windup");
+	private static final Holder<SoundEvent> STOMP = composed("stomp");
 	/** It scrapes no more often than this, in ticks, however much it turns. */
 	private static final int SCRAPE_EVERY = 50;
 	/** Degrees of turning, fading by {@link #TURN_FADE} a tick, that it takes to be heard turning. */
@@ -457,7 +460,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 			this.windup = STOMP_WINDUP;
 			this.cooldown = STOMP_COOLDOWN;
 			PandoricalApi.animations().play(this, this.variety().animation("stomp"), false);
-			this.playSound(SoundEvents.RAVAGER_ROAR, 1.5F, 0.6F);
+			level.playSound(null, this.getX(), this.getY(), this.getZ(), WINDUP, SoundSource.HOSTILE, 1.5F, 1.0F);
 		}
 	}
 
@@ -492,7 +495,7 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), this.getX(), this.getY() + 0.1, this.getZ(),
 				80, STOMP_REACH * 0.6, 0.1, STOMP_REACH * 0.6, 0.2);
 		}
-		level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2F, 0.5F);
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), STOMP, SoundSource.HOSTILE, 2.0F, 1.0F);
 	}
 
 	/**

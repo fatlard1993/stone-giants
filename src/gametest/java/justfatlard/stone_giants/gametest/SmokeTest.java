@@ -1,6 +1,7 @@
 package justfatlard.stone_giants.gametest;
 
 import java.util.List;
+import java.util.Map;
 import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -17,15 +18,16 @@ public final class SmokeTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "stone-giants-justfatlard", session -> {
-			// The rise rumble and the turning scrape are composed on the client from slowed rock
+			// The rise rumble, the turning scrape, the stamp's wind-up and the stamp are composed on the client from slowed rock
 			// sounds: each has to load, keep its pattern, and name only sounds the game has.
 			// Pandorical's client classes are not on this test's compile path, so it is asked by name.
-			for (String name : List.of("rise", "scrape")) {
+			for (var voice : Map.of("rise", 4, "scrape", 4, "windup", 5, "stomp", 2).entrySet()) {
+				String name = voice.getKey();
 				var id = Identifier.fromNamespaceAndPath("stone-giants-justfatlard", name);
 				Object composed = context.computeOnClient(client -> call(strands(), null, "composed", id));
 				if (composed == null) throw new AssertionError("the giant's " + name + " was not loaded as a composed sound");
 				List<?> steps = (List<?>) call(composed.getClass(), composed, "pattern");
-				if (steps.size() != 4) throw new AssertionError("the giant's " + name + " lost its pattern: " + steps);
+				if (steps.size() != voice.getValue()) throw new AssertionError("the giant's " + name + " lost its pattern: " + steps);
 				for (Object named : (List<?>) call(composed.getClass(), composed, "sounds")) {
 					if (context.computeOnClient(client -> client.getSoundManager().getSoundEvent((Identifier) named)) == null) {
 						throw new AssertionError("the giant's " + name + " names " + named + ", which the game has no sound for");
