@@ -3,6 +3,10 @@
 		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
 	],
 	"versions": {
+		"1.0.11": [
+			"A stamping giant grinds stone as it winds up and lands with a slab-cracking thud and a spray of gravel, in place of a ravager's roar and an explosion.",
+			"A throwing giant heaves its rock with a grunt of stone and a rush of air, in place of a witch's throw."
+		],
 		"1.0.10": [
 			"A stone giant on the move is heard as heavy footfalls far off, louder as it nears, by a Pandorical player with richer ambience on.",
 			"A far giant's footfalls thud in deepslate, not in a ravager's tread.",
