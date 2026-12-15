@@ -17,7 +17,7 @@
 			"A frost giant's thrown ice gives the game's own Freezing in place of slowness, so leather keeps the frost off and what cannot freeze is spared."
 		],
 		"1.0.8": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.0.7": [
 			"The giants' spawn eggs each sit at their own name among the overworld monsters in the Spawn Eggs tab, not at the end of it."
@@ -25,14 +25,8 @@
 		"1.0.6": [
 			"The demo's guide is Stone Giant as an iron golem, where npcd is installed."
 		],
-		"1.0.5": [
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-		],
 		"1.0.4": [
 			"A mod menu icon: a peak giant filling the frame front-on, arms hanging to its fists, eyes lit and emerald ore in its chest, rubble round its shins."
-		],
-		"1.0.3": [
-			"Describes itself in one short line of what it adds."
 		],
 		"1.0.2": [
 			"A demo to play in PvP Dimensions' onboarding."
