@@ -1,7 +1,8 @@
 {
 	"overview": [
-		"Stone giants asleep in the mountains, passing for outcrops of the rock around them. Start mining one and it stands up."
+		"The high country has never given you a reason to think twice before digging into a hillside. Now some of its outcrops are giants asleep, ore showing on their fronts, and mining one stands it up."
 	],
+	"group": "Creatures",
 	"versions": {
 		"1.0.11": [
 			"A stamping giant grinds stone as it winds up and lands with a slab-cracking thud and a spray of gravel, in place of a ravager's roar and an explosion.",
