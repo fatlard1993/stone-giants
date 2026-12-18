@@ -1,6 +1,6 @@
 # Stone Giants
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/stone-giants"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/stone-giants"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Giants of living stone, asleep in the mountains. Asleep, a giant looks like any other outcrop of the rock around it, with a bit of ore showing on its front. Start mining it and it stands up.
 
