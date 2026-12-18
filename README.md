@@ -27,7 +27,7 @@ Each is about as much stone as the outcrop it sleeps as: a peak giant's tor is s
 | | Shore | Mossy | Crag | Peak | Frost | Iron golem, for comparison |
 |---|---|---|---|---|---|---|
 | Health | 82 | 120 | 177 | 202 | 196 | 100 |
-| Blow, on normal | 11.5 | 14 | 17 | 18 | 18 | 7.5 to 21.5 |
+| Blow, on normal | 11.6 | 14 | 17 | 18 | 18 | 7.5 to 21.5 |
 | Armor | 8 | 8 | 8 | 8 | 8 | 0 |
 | Speed | quick | slow | slow | slowest | slow | slow |
 
@@ -83,7 +83,7 @@ Each walks its own way, a long stride or a short scuttle, breathes slowly at res
 
 ### Pandorical
 
-Pandorical is required on the server (the version this mod needs is in its `fabric.mod.json`), and on a player's client to see a giant as a giant; the mod will not load without it on the server.
+[Pandorical](https://github.com/fatlard1993/pandorical) is required on the server (the version this mod needs is in its `fabric.mod.json`), and on a player's client to see a giant as a giant; the mod will not load without it, or without [Fabric API](https://modrinth.com/mod/fabric-api), on the server.
 
 **Asleep, a giant is real blocks**, so everybody sees the disguise, Pandorical or not. **Awake, without Pandorical client-side**, a player sees it as an iron golem at the giant's size, and it still hits like a giant; thrown rock and ice show as what they are to everybody.
 
