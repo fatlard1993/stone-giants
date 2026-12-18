@@ -1,5 +1,7 @@
 # Stone Giants
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/stone-giants"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Giants of living stone, asleep in the mountains. Asleep, a giant looks like any other outcrop of the rock around it, with a bit of ore showing on its front. Start mining it and it stands up.
 
 The high country has goats, the odd stray, and nothing that makes you think twice before you dig into a hillside. This puts something up there that is worth thinking twice about: rocks that are not rocks, and do not like being mined.
