@@ -20,8 +20,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A giant asleep as an outcrop, the same giant standing, and one rising out of the rock, into
- * {@code build/run/clientGameTest/screenshots/} (and {@code screenshots/} with {@code -Ppictures}):
- * the way to see a change to the body, the skin, the flinch or the rise; then every variety in a row, up and then
+ * {@code build/run/clientGameTest/screenshots/} with {@code -Ppictures} and nowhere else (the readme's
+ * pictures are Showcase's): the way to see a change to the body, the skin, the flinch or the rise; then every variety in a row, up and then
  * asleep. Taken as {@code stone-giant-asleep}, {@code stone-giant-front}, {@code stone-giant-quarter},
  * {@code stone-giant-hurt}, {@code stone-giant-rising}, {@code stone-giant-varieties} and {@code stone-giant-outcrops}.
  */
@@ -55,15 +55,15 @@ public final class StoneGiantPictured implements FabricClientGameTest {
 
 			Pictures.look(server, centre.add(-5, 2.4, -7), centre.add(-5, 0.8, 0));
 			Pictures.settle(context, connection);
-			System.out.println("[stone-giants test] picture " + Pictures.shoot(context, connection, "stone-giant-asleep").toAbsolutePath());
+			System.out.println("[stone-giants test] picture " + take(context, connection, "stone-giant-asleep").toAbsolutePath());
 
 			Pictures.look(server, centre.add(2, 2.8, -10), centre.add(2, 2.5, 0));
 			Pictures.settle(context, connection);
-			System.out.println("[stone-giants test] picture " + Pictures.shoot(context, connection, "stone-giant-front").toAbsolutePath());
+			System.out.println("[stone-giants test] picture " + take(context, connection, "stone-giant-front").toAbsolutePath());
 
 			Pictures.look(server, centre.add(-5, 4.5, -6.5), centre.add(2, 2.2, 0));
 			Pictures.settle(context, connection);
-			System.out.println("[stone-giants test] picture " + Pictures.shoot(context, connection, "stone-giant-quarter").toAbsolutePath());
+			System.out.println("[stone-giants test] picture " + take(context, connection, "stone-giant-quarter").toAbsolutePath());
 
 			// Hit, and caught mid-flinch, which is over in half a second.
 			server.runOnServer(s -> {
@@ -100,7 +100,7 @@ public final class StoneGiantPictured implements FabricClientGameTest {
 			context.waitTicks(20);
 			Pictures.look(server, row.add(0, 5, -20), row.add(0, 2.5, 0));
 			Pictures.settle(context, connection);
-			System.out.println("[stone-giants test] picture " + Pictures.shoot(context, connection, "stone-giant-varieties").toAbsolutePath());
+			System.out.println("[stone-giants test] picture " + take(context, connection, "stone-giant-varieties").toAbsolutePath());
 
 			server.runOnServer(s -> {
 				for (StoneGiant giant : s.overworld().getEntitiesOfClass(StoneGiant.class, new AABB(row, row).inflate(24))) {
@@ -109,8 +109,14 @@ public final class StoneGiantPictured implements FabricClientGameTest {
 			});
 			context.waitTicks(10);
 			Pictures.settle(context, connection);
-			System.out.println("[stone-giants test] picture " + Pictures.shoot(context, connection, "stone-giant-outcrops").toAbsolutePath());
+			System.out.println("[stone-giants test] picture " + take(context, connection, "stone-giant-outcrops").toAbsolutePath());
 		}
+	}
+
+	/** Settled and taken, but left in the run folder: these are for looking over a change, not for the readme. */
+	private static Path take(ClientGameTestContext context, TestServerConnection connection, String name) {
+		Pictures.settle(context, connection);
+		return context.takeScreenshot(TestScreenshotOptions.of(name).withSize(Pictures.WIDTH, Pictures.HEIGHT).disableCounterPrefix());
 	}
 
 	/** Across from the left of the picture, in the order they are declared, spaced alike, with room for the largest outcrop. */

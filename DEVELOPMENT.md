@@ -37,7 +37,7 @@ Every body has the same six top-level parts - `body`, `head`, `right_arm`, `left
 
 The faces are pixel art in `BODIES`, one character to a texel, painted on the front of the head (and of the jaw or brow, where a giant has one) over its stone: `W` an eye's white and `P` its pupil, `K` a socket, `B` and `S` brow and shade, `M` mouth, `E` a glowing eye, and `G`, `C`, `N`, `I` moss, calcite, snow and ice. A nose, a beard of icicles or a brow ledge is a cube of its own, as the game's mobs have them.
 
-`StoneGiantPictured` photographs a sleeping mossy giant, a standing one from the front and from the quarter, one early in its rise, and every giant in a row, up and then asleep, into `build/run/clientGameTest/screenshots/` (and `screenshots/` with `-Ppictures`): the way to see a change to the body.
+`StoneGiantPictured` photographs a sleeping mossy giant, a standing one from the front and from the quarter, one early in its rise, and every giant in a row, up and then asleep, into `build/run/clientGameTest/screenshots/` with `-Ppictures`: the way to see a change to the body. `Showcase` takes the readme's two, a giant standing beside one still asleep and every kind in a row, in a generated world, into `screenshots/` with `-Ppictures` (run `mc-shots` over them before they are committed).
 
 ## Tests
 

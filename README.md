@@ -4,11 +4,15 @@
 
 Giants of living stone, asleep in the mountains. Asleep, a giant looks like any other outcrop of the rock around it, with a bit of ore showing on its front. Start mining it and it stands up.
 
+![A mossy stone giant standing in a meadow beside another still asleep as a mossy outcrop, a diamond ore showing on its front](screenshots/stone-giant-waking.jpg)
+
 The high country has goats, the odd stray, and nothing that makes you think twice before you dig into a hillside. This puts something up there that is worth thinking twice about: rocks that are not rocks, and do not like being mined.
 
 ## The giants
 
 Each kind of country has its own giant: made of its own rock, built its own way, sleeping as its own shape of outcrop, and fighting its own way.
+
+![The five kinds of stone giant standing in a row: mossy, crag, peak, shore and frost](screenshots/stone-giant-varieties.jpg)
 
 | Giant | Sleeps in | Stands | Built | Fights |
 |---|---|---|---|---|

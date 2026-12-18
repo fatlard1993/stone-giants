@@ -11,7 +11,8 @@
 			"justfatlard.stone_giants.gametest.SmokeTest",
 			"justfatlard.stone_giants.gametest.StoneGiantBehaviour",
 			"justfatlard.stone_giants.gametest.StoneGiantPictured",
-			"justfatlard.stone_giants.gametest.CreativeTabPlacing"
+			"justfatlard.stone_giants.gametest.CreativeTabPlacing",
+			"justfatlard.stone_giants.gametest.Showcase"
 		]
 	},
 	"depends": {
