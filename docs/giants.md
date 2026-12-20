@@ -32,3 +32,7 @@ A thrown chunk does six tenths of a blow, and a stamp seven tenths, to everythin
 Each giant is its own entity, with its own body, built of the game's own stone at the game's own size, a block's worth of texture to a block of giant, so it looks made of the same rock it slept as, and built of enough of it to be about as much rock as its outcrop was. Their faces are drawn the way the game draws its own mobs' faces, a few pixels on the front of the head: the mossy giant's green villager eyes under a mossy brow, over a nose and a moss beard; the crag giant's scowl and ember eyes; the peak giant's deep-set gold eyes under a band of calcite; the shore giant's beady eyes and sullen turtle's beak; the frost giant's ice-blue eyes, white brows and icicle beard.
 
 Each walks its own way, a long stride or a short scuttle, breathes slowly at rest, strikes its own way, reels back when you land a blow (the shore giant pulls its head into its shell), and when it wakes it pushes itself up off the ground on its fists and shakes its head.
+
+## With Follow Me
+
+With [Follow Me](https://github.com/fatlard1993/follow-me) installed, a player riding along behind somebody through a giant's country rides a giant of that country: a mossy giant in the meadows and windswept forests, a crag giant in the windswept hills, a peak giant on the stony peaks, a shore giant on the stony shore and a frost giant on the frozen peaks, the snowy slopes and in the groves. It is cut down to a block and a bit across, like every ride.
