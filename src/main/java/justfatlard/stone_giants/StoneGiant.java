@@ -160,6 +160,8 @@ public class StoneGiant extends AbstractGolem implements Enemy {
 
 	public StoneGiant(final EntityType<? extends StoneGiant> type, final Level level) {
 		super(type, level);
+		// The game sizes a mob again only when its scale changes, and a giant's never does
+		this.refreshDimensions();
 	}
 
 	public static AttributeSupplier.Builder createAttributes(final Variety variety) {

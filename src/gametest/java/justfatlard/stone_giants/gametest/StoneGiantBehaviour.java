@@ -24,6 +24,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -37,6 +38,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -56,6 +59,11 @@ public final class StoneGiantBehaviour implements FabricClientGameTest {
 
 	private static final int FLOOR = 40;
 	private static final int WALL = 4;
+
+	private static void checkFullSize(StoneGiant giant, String which) {
+		float tall = EntityTypes.IRON_GOLEM.getHeight() * giant.variety().scale();
+		check(Math.abs(giant.getBoundingBox().getYsize() - tall) < 0.01, which + " is hit as if " + giant.getBoundingBox().getYsize() + " tall, not " + tall);
+	}
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -161,8 +169,7 @@ public final class StoneGiantBehaviour implements FabricClientGameTest {
 				}
 				check(giant.body().isEmpty(), "a woken giant still keeps stones");
 				check(!giant.isInvisible() && giant.isPickable(), "a woken giant cannot be seen or hit");
-				check(Math.abs(giant.getBbHeight() - EntityTypes.IRON_GOLEM.getHeight() * giant.variety().scale()) < 0.01F,
-					"a woken giant stands " + giant.getBbHeight() + " tall");
+				checkFullSize(giant, "a woken giant");
 				check(giant.getTarget() == player, "a woken giant is after " + giant.getTarget());
 				check(giant.isRising(), "a woken giant is already up");
 				check(awarded(player, "woke_a_giant"), "waking a giant earned nothing");
@@ -218,6 +225,12 @@ public final class StoneGiantBehaviour implements FabricClientGameTest {
 				ServerLevel level = (ServerLevel) session.player().level();
 				StoneGiant giant = StoneGiants.type(Variety.MOSSY).spawn(level, feet(floor[0], 6, 24), EntitySpawnReason.COMMAND);
 				check(!giant.isAsleep(), "a giant from a command is asleep");
+				checkFullSize(giant, "a giant from a command");
+				TagValueOutput saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+				giant.saveWithoutId(saved);
+				StoneGiant loaded = StoneGiants.type(Variety.MOSSY).create(level, EntitySpawnReason.LOAD);
+				loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), saved.buildResult()));
+				checkFullSize(loaded, "a giant saved awake and loaded again");
 				var ore = giant.ore().getBlock().asItem();
 				giant.kill(level);
 				List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, giant.getBoundingBox().inflate(4));
