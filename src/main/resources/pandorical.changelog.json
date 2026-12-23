@@ -4,6 +4,9 @@
 	],
 	"group": "Creatures",
 	"versions": {
+		"1.0.16": [
+			"A stone giant still awake when the world is loaded again can be hit all over its body, not only as high as an iron golem."
+		],
 		"1.0.11": [
 			"A stamping giant grinds stone as it winds up and lands with a slab-cracking thud and a spray of gravel, in place of a ravager's roar and an explosion.",
 			"A throwing giant heaves its rock with a grunt of stone and a rush of air, in place of a witch's throw."
